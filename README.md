@@ -96,6 +96,24 @@ Each event can be switched off in **Admin → Settings**. Once a visitor has typ
 - **`fbc` source:** taken from the `_fbc` cookie; if that is missing, built from a valid `fbclid` in the landing URL.
 - **Retries:** a temporary Meta error is retried once, immediately.
 
+### Google Tag Manager (Google Ads / YouTube, TikTok, GA4)
+
+Set up in **Admin → Settings → Google Tag Manager**. It runs beside Meta and shares no code path with it.
+
+1. Enter the container ID (`GTM-…`) and the IDs of the platforms you use, tick Enable, and save.
+2. Click **Download GTM setup file** and import it in GTM (Admin → Import Container → Merge). It contains the tags, triggers and variables for the saved IDs.
+3. Check with GTM Preview, then **Submit → Publish**.
+
+Do not add a Meta tag inside GTM: the site already sends Meta events, so they would be counted twice.
+
+| dataLayer event | When | Data |
+|---|---|---|
+| `view_item`, `add_to_cart`, `begin_checkout` | Once per page view, at the same moments as Meta's ViewContent, AddToCart, InitiateCheckout | `ecommerce` (GA4 format), `event_id` |
+| `purchase` | First view of the order page only | `ecommerce` with `transaction_id`, `value`, `items`; `user_data.sha256_phone_number` |
+| `section_view`, `video_progress`, `cta_click`, `contact_click`, `returning_visitor` | Behaviour | `section`, `video_id` + `percent`, `button`, `method` |
+
+Code: `app/Support/Gtm.php`, `resources/views/partials/gtm.blade.php`, `public/js/gtm.js`, `resources/gtm/tiktok.html`.
+
 ### Visitor analytics (Admin → Visitors)
 
 `public/js/tracker.js` keeps a first-party visitor ID (cookie `hh_vid` (internal names kept from the original build) + localStorage) and, once typed or autofilled, name/phone/address (localStorage `hh_identity` + 10-year cookie `hh_id`; browsers may cap cookie lifetime, e.g. Chrome at 400 days, renewed on every visit). It batches behaviour to `POST /t/b`:

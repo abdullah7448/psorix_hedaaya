@@ -75,6 +75,14 @@ return [
         'clarity.enabled' => (bool) env('CLARITY_ENABLED', false),
         'clarity.project_id' => env('CLARITY_PROJECT_ID', ''),
 
+        // Google Tag Manager (the platform IDs are only used to build the ready-made GTM container file)
+        'gtm.enabled' => (bool) env('GTM_ENABLED', false),
+        'gtm.container_id' => env('GTM_CONTAINER_ID', ''),
+        'gtm.ga4_id' => env('GTM_GA4_ID', ''),
+        'gtm.google_ads_id' => env('GTM_GOOGLE_ADS_ID', ''),
+        'gtm.google_ads_label' => env('GTM_GOOGLE_ADS_LABEL', ''),
+        'gtm.tiktok_pixel_id' => env('GTM_TIKTOK_PIXEL_ID', ''),
+
         // Consent: off = no banner, opt_out = tracking on until visitor declines, opt_in = nothing until visitor accepts
         'consent.mode' => env('CONSENT_MODE', 'off'),
         'consent.text' => 'আমরা অভিজ্ঞতা উন্নত করতে ও বিজ্ঞাপনের ফলাফল মাপতে কুকি ও অ্যানালিটিক্স ব্যবহার করি।',

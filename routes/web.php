@@ -38,6 +38,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('categories', Admin\CategoryController::class)->except('show');
         Route::get('settings', [Admin\SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [Admin\SettingsController::class, 'update'])->name('settings.update');
+        Route::get('settings/gtm-container', [Admin\SettingsController::class, 'gtmContainer'])->name('settings.gtm');
         Route::get('failed-orders/{failedOrder}', [Admin\FailedOrderController::class, 'show'])->name('failed.show');
     });
 });

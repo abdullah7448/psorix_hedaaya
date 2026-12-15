@@ -43,6 +43,7 @@ class CheckoutController extends Controller
         // One-time flag: the success page renders the browser Purchase pixel only on this first visit.
         if ($created) {
             $request->session()->put('purchase_pixel', $order->id);
+            $request->session()->put('purchase_gtm', $order->id); // same idea for GTM, separate from Meta
         }
 
         $response = response()->json(['redirect' => route('order.success', $order), 'order_number' => $order->order_number]);

@@ -8,6 +8,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#14532D">
 @yield('head')
+@include('partials.gtm')
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {{-- Fonts: Hind Siliguri (Bangla), Poppins (English headings / numbers), Inter (English text).
@@ -21,6 +22,7 @@
 <link rel="icon" href="{{ asset(ltrim((string) setting('store.logo', 'images/hedaaya-logo.png'), '/')) }}">
 </head>
 <body>
+@if($gtmNoscript = \App\Support\Gtm::id(request()))<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmNoscript }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif
 @yield('body')
 
 <footer class="ftr">

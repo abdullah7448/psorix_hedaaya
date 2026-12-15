@@ -45,6 +45,54 @@
   </div>
 
   <div class="card">
+    <h2>Google Tag Manager <span class="muted" style="font-weight:400">(Google Ads, YouTube, TikTok, GA4)</span></h2>
+    <p class="muted" style="margin-top:0">Separate from Meta: nothing here changes the Pixel or Conversions API. <b>Do not add a Meta / Facebook tag inside GTM</b>, or Meta will count events twice.</p>
+    <label class="chk"><input type="checkbox" name="gtm_enabled" value="1" {{ $on('gtm.enabled') }}> Enable Google Tag Manager</label>
+    <div class="fg">
+      <label for="gtm_container_id">Container ID</label>
+      <input type="text" id="gtm_container_id" name="gtm_container_id" value="{{ $val('gtm.container_id', 'gtm_container_id') }}" placeholder="GTM-XXXXXXX" style="max-width:260px">
+      <div class="h">tagmanager.google.com → your Web container → the code at the top right.</div>
+    </div>
+
+    <h3 style="margin:16px 0 4px;font-size:15px">Where should the data go?</h3>
+    <p class="muted" style="margin-top:0">Fill in only the platforms you use, then save. These IDs go into the setup file below.</p>
+    <div class="row2">
+      <div class="fg">
+        <label for="gtm_google_ads_id">Google Ads conversion ID <span class="muted">(also YouTube ads)</span></label>
+        <input type="text" id="gtm_google_ads_id" name="gtm_google_ads_id" value="{{ $val('gtm.google_ads_id', 'gtm_google_ads_id') }}" placeholder="AW-123456789">
+      </div>
+      <div class="fg">
+        <label for="gtm_google_ads_label">Google Ads purchase conversion label</label>
+        <input type="text" id="gtm_google_ads_label" name="gtm_google_ads_label" value="{{ $val('gtm.google_ads_label', 'gtm_google_ads_label') }}" placeholder="AbC-D_efG-h12_34-567">
+        <div class="h">Google Ads → Goals → Conversions → your Purchase action → Tag setup → Use Google Tag Manager. Shows both the ID and the label.</div>
+      </div>
+      <div class="fg">
+        <label for="gtm_tiktok_pixel_id">TikTok Pixel ID</label>
+        <input type="text" id="gtm_tiktok_pixel_id" name="gtm_tiktok_pixel_id" value="{{ $val('gtm.tiktok_pixel_id', 'gtm_tiktok_pixel_id') }}" placeholder="C4XXXXXXXXXXXXXXXXXX">
+        <div class="h">TikTok Ads Manager → Tools → Events → Web events.</div>
+      </div>
+      <div class="fg">
+        <label for="gtm_ga4_id">Google Analytics 4 measurement ID</label>
+        <input type="text" id="gtm_ga4_id" name="gtm_ga4_id" value="{{ $val('gtm.ga4_id', 'gtm_ga4_id') }}" placeholder="G-XXXXXXXXXX">
+        <div class="h">Analytics → Admin → Data streams → your website.</div>
+      </div>
+    </div>
+
+    @if(\App\Support\Gtm::platforms())
+    <p style="margin:4px 0"><a class="btn" href="{{ route('admin.settings.gtm') }}">Download GTM setup file</a></p>
+    <ol class="h" style="margin:6px 0 0 18px;padding:0">
+      <li>In GTM: Admin → Import Container → choose this file → Existing workspace → <b>Merge → Overwrite conflicting tags</b> → Confirm.</li>
+      <li>Press <b>Preview</b>, open the website, and check that the tags fire.</li>
+      <li>Press <b>Submit → Publish</b>. Data starts flowing only after this step.</li>
+      <li>If you change an ID here later, save, then download and import the file again.</li>
+    </ol>
+    @else
+    <p class="h" style="margin:4px 0">After you save at least one ID, a ready-made GTM setup file appears here for download.</p>
+    @endif
+    <div class="h" style="margin-top:10px">Events sent: page view, {{ implode(', ', \App\Support\Gtm::EVENTS) }} (with product, price and order number), plus {{ implode(', ', \App\Support\Gtm::EXTRA_EVENTS) }}.</div>
+  </div>
+
+  <div class="card">
     <h2>Microsoft Clarity</h2>
     <label class="chk"><input type="checkbox" name="clarity_enabled" value="1" {{ $on('clarity.enabled') }}> Enable Clarity</label>
     <div class="fg">

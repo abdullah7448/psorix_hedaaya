@@ -7,6 +7,7 @@ use App\Models\TrackingEvent;
 use App\Services\Meta\EventFactory;
 use App\Services\Meta\MetaTracker;
 use App\Services\Meta\UserData;
+use App\Support\Gtm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -37,7 +38,11 @@ class OrderController extends Controller
             }
         }
 
+        // GTM purchase: first view only, independent of the Meta flag above.
+        $newOrder = $request->session()->pull('purchase_gtm') === $order->id;
+
         return response()->view('order.success', [
+            'gtmPurchase' => $newOrder && $order->marketing_consent && Gtm::id($request) ? Gtm::purchase($order) : null,
             'order' => $order,
             'purchasePixel' => $pixel,
             'pixelId' => $pixel ? (string) setting('meta.pixel_id') : null,

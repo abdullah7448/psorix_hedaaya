@@ -436,4 +436,5 @@
 <script id="hh-config" type="application/json">{!! json_encode(['product' => $productData, 'tracking' => $tracking, 'checkoutUrl' => route('checkout.store')], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 <script src="{{ asset('js/tracker.js') }}?v={{ filemtime(public_path('js/tracker.js')) }}" defer></script>
 <script src="{{ asset('js/landing.js') }}?v={{ filemtime(public_path('js/landing.js')) }}" defer></script>
+@if(\App\Support\Gtm::id(request()))<script src="{{ asset('js/gtm.js') }}?v={{ filemtime(public_path('js/gtm.js')) }}" defer></script>@endif
 @endsection
