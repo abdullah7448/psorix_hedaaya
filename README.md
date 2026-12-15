@@ -96,23 +96,23 @@ Each event can be switched off in **Admin → Settings**. Once a visitor has typ
 - **`fbc` source:** taken from the `_fbc` cookie; if that is missing, built from a valid `fbclid` in the landing URL.
 - **Retries:** a temporary Meta error is retried once, immediately.
 
-### Google Tag Manager (Google Ads / YouTube, TikTok, GA4)
+### Google Tag Manager
 
 Set up in **Admin → Settings → Google Tag Manager**. It runs beside Meta and shares no code path with it.
 
-1. Enter the container ID (`GTM-…`) and the IDs of the platforms you use, tick Enable, and save.
-2. Click **Download GTM setup file** and import it in GTM (Admin → Import Container → Merge). It contains the tags, triggers and variables for the saved IDs.
+1. Enter the container ID (`GTM-…`), tick Enable, and save. That is all the website needs.
+2. Connect GA4, Google Ads / YouTube, TikTok etc. inside GTM, using the events below as Custom Event triggers.
 3. Check with GTM Preview, then **Submit → Publish**.
 
 Do not add a Meta tag inside GTM: the site already sends Meta events, so they would be counted twice.
 
 | dataLayer event | When | Data |
 |---|---|---|
-| `view_item`, `add_to_cart`, `begin_checkout` | Once per page view, at the same moments as Meta's ViewContent, AddToCart, InitiateCheckout | `ecommerce` (GA4 format), `event_id` |
-| `purchase` | First view of the order page only | `ecommerce` with `transaction_id`, `value`, `items`; `user_data.sha256_phone_number` |
+| `view_item`, `add_to_cart`, `begin_checkout` | Once per page view, at the same moments as Meta's ViewContent, AddToCart, InitiateCheckout | `ecommerce` (GA4 format); the same as plain `value`, `currency`, `contents`, `content_type` (TikTok format); `event_id` |
+| `purchase` | First view of the order page only | As above plus `transaction_id`, `new_customer` and `user_data` (SHA-256 phone, name, external ID; country) |
 | `section_view`, `video_progress`, `cta_click`, `contact_click`, `returning_visitor` | Behaviour | `section`, `video_id` + `percent`, `button`, `method` |
 
-Code: `app/Support/Gtm.php`, `resources/views/partials/gtm.blade.php`, `public/js/gtm.js`, `resources/gtm/tiktok.html`.
+Code: `app/Support/Gtm.php`, `resources/views/partials/gtm.blade.php`, `public/js/gtm.js`.
 
 ### Visitor analytics (Admin → Visitors)
 

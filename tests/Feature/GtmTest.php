@@ -77,7 +77,16 @@ class GtmTest extends TestCase
         $this->assertSame('BDT', $e['ecommerce']['currency']);
         $this->assertSame('HSCC', $e['ecommerce']['items'][0]['item_id']);
         $this->assertSame(hash('sha256', '+8801712345678'), $e['user_data']['sha256_phone_number']);
-        $this->assertStringNotContainsString('Rahim', json_encode($e));
+        $this->assertSame(hash('sha256', 'md'), $e['user_data']['address']['sha256_first_name']);
+        $this->assertSame(hash('sha256', 'uddin'), $e['user_data']['address']['sha256_last_name']);
+        $this->assertSame('BD', $e['user_data']['address']['country']);
+        $this->assertTrue($e['new_customer']);
+        // plain keys (TikTok format) carry the same order
+        $this->assertSame($order->order_number, $e['transaction_id']);
+        $this->assertEquals(1190, $e['value']);
+        $this->assertSame('HSCC', $e['contents'][0]['content_id']);
+        $this->assertStringContainsString('page_type: "order_complete"', $html);
+        $this->assertStringNotContainsStringIgnoringCase('rahim', json_encode($e));
         $this->assertStringNotContainsString('01712345678', json_encode($e));
         // analytics gets a clean address, not the private invoice link
         $this->assertStringContainsString('page_location: "'.url('/order/complete').'"', $html);
@@ -85,6 +94,19 @@ class GtmTest extends TestCase
         $this->assertLessThan(strpos($html, '"event":"purchase"'), strpos($html, 'gtm.start'));
 
         $this->assertNull($this->purchaseFrom($this->get($url)->assertOk()->getContent()));
+    }
+
+    public function test_repeat_customer_is_not_marked_new(): void
+    {
+        $p = $this->seedStore();
+        $this->enableGtm(['tester.key' => 'k1']);
+        $this->postJson('/checkout', $this->checkoutPayload($p))->assertOk();
+        $first = Order::sole();
+        $second = $first->replicate(['order_number', 'public_token', 'idempotency_key', 'purchase_event_id']);
+        $second->forceFill(['order_number' => 'HDTEST2', 'public_token' => str_repeat('b', 48), 'idempotency_key' => 'k-2', 'purchase_event_id' => 'purchase.test-2'])->save();
+
+        $this->assertTrue(\App\Support\Gtm::purchase($first)['new_customer']);
+        $this->assertFalse(\App\Support\Gtm::purchase($second)['new_customer']);
     }
 
     public function test_meta_purchase_is_the_same_with_gtm_on_or_off(): void
@@ -107,50 +129,18 @@ class GtmTest extends TestCase
         $this->assertSame(2, TrackingEvent::where('event_name', 'Purchase')->where('browser_sent', true)->count());
     }
 
-    public function test_settings_are_saved_cleaned_and_validated(): void
+    public function test_settings_need_only_a_valid_container_id(): void
     {
         $this->seedStore();
         $this->actingAsAdmin();
-        $this->get('/admin/settings')->assertOk()->assertSee('Google Tag Manager')->assertDontSee('Download GTM setup file');
+        $this->get('/admin/settings')->assertOk()->assertSee('Google Tag Manager')->assertSee('begin_checkout');
 
         $this->put('/admin/settings', ['gtm_enabled' => '1'])->assertSessionHasErrors('gtm_container_id');
-        $this->put('/admin/settings', ['gtm_container_id' => 'UA-1', 'gtm_ga4_id' => 'x', 'gtm_tiktok_pixel_id' => '1', 'gtm_google_ads_label' => 'abcdefgh12'])
-            ->assertSessionHasErrors(['gtm_container_id', 'gtm_ga4_id', 'gtm_tiktok_pixel_id', 'gtm_google_ads_id']);
+        $this->put('/admin/settings', ['gtm_container_id' => 'UA-1'])->assertSessionHasErrors('gtm_container_id');
         $this->assertSame(0, Setting::count());
 
-        $this->put('/admin/settings', [
-            'gtm_enabled' => '1', 'gtm_container_id' => ' gtm-abc1234 ', 'gtm_google_ads_id' => 'AW-123456789', 'gtm_google_ads_label' => 'AbC-D_efG12',
-        ])->assertSessionHasNoErrors();
-        $s = new Settings;
-        $this->assertSame('GTM-ABC1234', $s->get('gtm.container_id'));
-        $this->assertSame('123456789', $s->get('gtm.google_ads_id'));
-        $this->get('/admin/settings')->assertSee('Download GTM setup file');
-    }
-
-    public function test_container_file_has_tags_only_for_saved_platforms(): void
-    {
-        $this->seedStore();
-        $this->get('/admin/settings/gtm-container')->assertRedirect('/admin/login');
-        $this->actingAsAdmin();
-        $this->get('/admin/settings/gtm-container')->assertRedirect('/admin/settings')->assertSessionHasErrors('gtm');
-
-        $this->enableGtm(['gtm.tiktok_pixel_id' => 'C4ABCDEFGHIJKLMNOPQR']);
-        $v = json_decode($this->get('/admin/settings/gtm-container')->assertOk()->streamedContent(), true)['containerVersion'];
-        $this->assertSame(['TikTok Pixel'], array_column($v['tag'], 'name'));
-
-        $this->enableGtm(['gtm.ga4_id' => 'G-ABCDEFG123', 'gtm.google_ads_id' => '123456789', 'gtm.google_ads_label' => 'AbC-D_efG12']);
-        $json = $this->get('/admin/settings/gtm-container')->assertOk()->streamedContent();
-        $v = json_decode($json, true)['containerVersion'];
-        $this->assertCount(6, $v['tag']);
-        $this->assertStringNotContainsString('__PIXEL_ID__', $json);
-        $this->assertStringNotContainsString('fbq', $json);
-
-        // every trigger and variable a tag refers to exists in the file
-        $triggers = [...array_column($v['trigger'], 'triggerId'), '2147479553', '2147479573'];
-        foreach ($v['tag'] as $tag) {
-            $this->assertSame([], array_diff($tag['firingTriggerId'], $triggers), $tag['name']);
-        }
-        preg_match_all('~\{\{([^}_][^}]*)\}\}~', $json, $m);
-        $this->assertSame([], array_diff($m[1], [...array_column($v['variable'], 'name'), 'Event']));
+        $this->put('/admin/settings', ['gtm_enabled' => '1', 'gtm_container_id' => ' gtm-abc1234 '])->assertSessionHasNoErrors();
+        $this->assertSame('GTM-ABC1234', (new Settings)->get('gtm.container_id'));
+        $this->get('/')->assertOk()->assertSee('"GTM-ABC1234"', false);
     }
 }

@@ -12,8 +12,13 @@
   var dl = window.dataLayer = window.dataLayer || [];
 
   function eventId(name) { return name + '.' + Date.now().toString(36) + '.' + Math.random().toString(36).slice(2, 12); }
+  function visitor() {
+    var H = window.HHT;
+    return H ? { visitor_id: H.visitorId(), visitor_type: H.returning() ? 'returning' : 'new' } : {};
+  }
   function push(name, data) {
-    var o = { event: name, event_id: eventId(name) }, k;
+    var o = visitor(), k;
+    o.event = name; o.event_id = eventId(name);
     for (k in (data || {})) o[k] = data[k];
     dl.push(o);
   }
@@ -23,7 +28,12 @@
     var item = { item_id: P.contentId, item_name: P.name, price: P.price, quantity: 1 };
     if (P.category) item.item_category = P.category;
     dl.push({ ecommerce: null }); // clear the previous event's data
-    push(name, { ecommerce: { currency: P.currency, value: P.price, items: [item] } });
+    // Same data in two shapes: "ecommerce" for GA4 / Google Ads, the plain keys for TikTok and others.
+    push(name, {
+      ecommerce: { currency: P.currency, value: P.price, items: [item] },
+      value: P.price, currency: P.currency, content_type: 'product',
+      contents: [{ content_id: P.contentId, content_name: P.name, content_type: 'product', price: P.price, quantity: 1 }]
+    });
   }
 
   /* view_item: the product section has been on screen for 1 second */
