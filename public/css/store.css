@@ -142,8 +142,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:0}
 .steps h3 small{font-size:14px;font-weight:600;color:var(--green);margin-left:4px}
 .steps .how{font-weight:600;color:var(--ink);margin-top:4px;font-size:16.5px}
 .steps .work{color:var(--ink2);font-size:15.5px;margin-top:4px}
-.steps .ing{color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.55}
-.steps .ing b{color:var(--deep)}
 .tip{margin-top:14px;background:var(--note);border-radius:14px;padding:12px 16px;font-size:15.5px;color:var(--ink)}
 .tip b{color:var(--green-d)}
 
@@ -227,8 +225,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:0}
 .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .contact a{text-decoration:none;color:#fff;font-weight:700;padding:12px 8px;border-radius:14px;font-size:15.5px;text-align:center}
 .c-msg{background:#0084ff}.c-wa{background:#25d366}.c-call{background:var(--deep)}
-.doc-note{max-width:660px;margin:18px auto 0;background:var(--note);border-radius:14px;padding:12px 16px;color:var(--ink);font-size:15.5px;text-align:left;line-height:1.6}
-.doc-note b{color:var(--green-d)}
 .signoff{background:var(--deep);color:#fff;padding:34px 0;text-align:center}
 .so-tag{font-size:clamp(24px,6vw,34px);font-weight:700;color:var(--green);line-height:1.35}
 .so-narr{color:var(--mint);font-size:17px;max-width:620px;margin:8px auto 0;line-height:1.6}
@@ -248,7 +244,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:0}
   .float{z-index:46;bottom:calc(16px + env(safe-area-inset-bottom))}
   .sticky-order ~ .float{bottom:calc(86px + env(safe-area-inset-bottom))}
   .sticky-order.hide ~ .float{bottom:calc(16px + env(safe-area-inset-bottom))}
-  .ftr{padding-bottom:100px}
 }
 
 /* ── lightbox ──────────────────────────────────────────────── */
@@ -308,7 +303,7 @@ body.lb-open{overflow:hidden}
 }
 
 /* ── footer ────────────────────────────────────────────────── */
-.ftr{background:#0F3D22;color:#D1E7D8;text-align:center;padding:22px 0 90px;font-size:14.5px}
+.ftr{background:#0F3D22;color:#D1E7D8;text-align:center;padding:18px 0 calc(18px + env(safe-area-inset-bottom));font-size:14.5px}
 .ftr-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
 .ftr-links a{color:#fff;text-decoration:none}
 .ftr .tag{font-family:var(--label);font-size:11px;letter-spacing:.24em;color:#A7C4B0;margin-top:4px}

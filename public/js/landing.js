@@ -255,10 +255,13 @@
   // Bangla or English digits, spaces, dashes, +880: shown back as 01XXXXXXXXX once valid.
   f.phone.addEventListener('blur', function () { var p = normPhone(f.phone.value); if (p) { f.phone.value = p; mark('phone', false); } });
 
-  /* Sticky order bar (phone): hidden while the form is on screen; tapping it opens the form at the first empty field. */
+  /* Sticky order bar (phone): hidden while the form or the footer is on screen; tapping it opens the form at the first empty field. */
   var sticky = document.getElementById('stickyOrder'), orderSec = document.getElementById('order');
   if (sticky && orderSec && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { sticky.classList.toggle('hide', en[0].isIntersecting); }, { threshold: 0.15 }).observe(orderSec);
+    var formSeen = false, footSeen = false, footer = document.querySelector('.ftr');
+    var toggleBar = function () { sticky.classList.toggle('hide', formSeen || footSeen); };
+    new IntersectionObserver(function (en) { formSeen = en[en.length - 1].isIntersecting; toggleBar(); }, { threshold: 0.15 }).observe(orderSec);
+    if (footer) new IntersectionObserver(function (en) { footSeen = en[en.length - 1].isIntersecting; toggleBar(); }).observe(footer);
   }
   document.addEventListener('click', function (e) {
     var go = e.target.closest('[data-goto-form]'); if (!go) return;

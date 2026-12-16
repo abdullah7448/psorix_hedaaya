@@ -25,7 +25,7 @@
   $symptoms = [
     ['problem1.webp', 'আঁশের মতো সাদা স্তর'],
     ['problem2.webp', 'থামতে না চাওয়া চুলকানি'],
-    ['problem3.webp', 'পোশাকে আস্তর পড়া'],
+    ['problem3.webp', 'মাথার স্ক্যাল্পে জমে থাকা খুশকি'],
     ['problem4.webp', 'মোটা চামড়া ওঠা'],
   ];
   // Brand Book ch.6: customer belonging
@@ -37,7 +37,7 @@
   ];
   // Brand Book ch.7 myths + ch.12 disease literacy
   $facts = [
-    ['সোরিয়াসিস ছোঁয়াচে।', 'সোরিয়াসিস ছোঁয়াচে নয়। পাশে বসলে বা ছুঁলে ছড়ায় না।'],
+    ['সোরিয়াসিস ছোঁয়াচে।', 'সোরিয়াসিস ছোঁয়াচে নয়।'],
     ['খুশকি বাড়তে বাড়তে সোরিয়াসিস হয়।', 'খুশকি সোরিয়াসিসে রূপ নেয় না; দুটো আলাদা অবস্থা।'],
     ['খুশকি মানেই মাথা অপরিষ্কার।', 'এটা পরিষ্কার-অপরিষ্কারের বিষয় নয়, লজ্জারও কিছু নয়।'],
     ['ন্যাড়া করলে চিরতরে সেরে যায়।', 'সোরিয়াসিস দীর্ঘমেয়াদি যত্নের বিষয়; নিয়মিত সঠিক যত্নই আসল।'],
@@ -55,22 +55,22 @@
   $ico = fn ($k, $s = 24) => '<svg viewBox="0 0 24 24" width="'.$s.'" height="'.$s.'" aria-hidden="true"><g fill="currentColor">'.$icons[$k].'</g></svg>';
   // Brand Book ch.3: four narrative pillars
   $pillars = [
-    ['heart', 'অনেকে শুরুতেই আরাম পান', 'কাস্টমারদের অনেকে বলেছেন, প্রথম কয়েকবারেই চুলকানি আর জ্বালা কমেছে।'],
+    ['heart', 'অনেকে শুরুতেই আরাম পান', 'প্রথম কয়েকবার ব্যবহারেই চুলকানি আর জ্বালা কমা লক্ষ্য করবেন।'],
     ['clock', 'দিনে মাত্র ৫ মিনিট', 'গোসলের সময় লাগিয়ে নিলেই হলো।'],
-    ['leaf', '৪৫টির বেশি ভেষজ উপাদান', 'নিম, তুলসী, অ্যালোভেরা, আমলকি, মেথি, হলুদ। সবই চেনা জিনিস।'],
-    ['flask', 'BCSIR ল্যাবে টেস্ট করা', 'BSTI অনুমোদনও আছে। কী কী আছে, বোতলেই লেখা।'],
+    ['leaf', '৪৫টির বেশি ভেষজ উপাদান', 'নিম, তুলসী, অ্যালোভেরা, আমলকি, মেথি, হলুদ।'],
+    ['flask', 'BSTI & BCSIR', 'BSTI অনুমোদন আছে এবং BCSIR ল্যাবে টেস্ট করা বিশ্বস্ত স্ক্যাল্প কেয়ার কম্বো।'],
   ];
   // Brand Book ch.4: product knowledge
   $combo = [
-    ['Infection Cleaner', '২০০ মিলি', 'রিঠা, আমলকি, অ্যালোভেরা, ব্রাহ্মী, শিকাকাই, নিমপাতা, তুলসী, হলুদ, পুদিনা…', 'Scalp-এর ময়লা, অতিরিক্ত তেল আর আলগা আস্তর পরিষ্কারে সহায়তা; চুলকানি ও জ্বালাপোড়ার অস্বস্তি কমানো।'],
-    ['Infection Healer', '২০০ মিলি', 'আমলকি, মেথি, অ্যালোভেরা, অশ্বগন্ধা, নিম, মেহেদি, থানকুনি, সজনে, টি ট্রি অয়েল…', 'সাদাটে আস্তর ও খুশকি কমাতে সহায়তা, চুলের গোড়ার যত্ন, আরামদায়ক ঘুমে সহায়তা।'],
+    ['Infection Cleaner', '২০০ মিলি', 'Scalp-এর ময়লা, অতিরিক্ত তেল আর আলগা আস্তর পরিষ্কারে সহায়তা; চুলকানি ও জ্বালাপোড়ার অস্বস্তি কমানো।'],
+    ['Infection Healer', '২০০ মিলি', 'সাদা আস্তর ও খুশকি কমাতে সহায়তা, চুলের গোড়ার যত্ন, আরামদায়ক ঘুমে সহায়তা।'],
   ];
   // Brand Book ch.3: support system
   $support = [
     ['book', '২টা যত্নের গাইড ফ্রি', 'সোরিয়াসিস কী, কেন হয়, ঘরে কীভাবে যত্ন নেবেন, সহজ ভাষায় লেখা।'],
-    ['phone', 'Hair specialist-এর call', '৩ ও ১৫ দিনে আমরাই ফোন করি; আপনিও যেকোনো সময় কল করতে পারেন।'],
-    ['chat', 'নিয়মিত খোঁজ নেওয়া', '১০ ও ১৫ দিনে জিজ্ঞেস করি রুটিন ঠিকমতো চলছে কি না।'],
-    ['heart', 'আগে আপনার কথা শুনি', 'ফোনে আগে আপনার সমস্যার কথা শুনি, তারপর বলি কী করবেন।'],
+    ['phone', 'Hair specialist-এর call', '৭ ও ১৫ দিনে আমরাই ফোন করি; আপনিও যেকোনো সময় কল করতে পারেন।'],
+    ['chat', 'নিয়মিত খোঁজ নেওয়া', '১০-১৫ দিন পরপর আমরা আপনাদের রুটিন ঠিকমতো চলছে কি না জেনে নেই।'],
+    ['clock', '২৪/৭ ফোন সাপোর্ট', 'ব্যবহার নিয়ে কোনো প্রশ্ন বা দুশ্চিন্তা? দিন-রাত যখনই দরকার, আমরা আপনার পাশে আছি।'],
   ];
   $certs = [
     ['cert1.webp', 'BCSIR এনালাইসিস রিপোর্ট (১)', [['প্রতিষ্ঠান', 'BCSIR ল্যাবরেটরিজ, ঢাকা'], ['নমুনা', 'হেদায়া স্ক্যাল্প টনিক']], 'নমুনাটি নিরাপদ এবং এতে pH ৭.২ পাওয়া গেছে।'],
@@ -82,7 +82,7 @@
     ['Infection Cleaner', '২০০ মিলি'],
     ['Infection Healer', '২০০ মিলি'],
     ['২টা যত্নের গাইড (e-book)', 'ফ্রি'],
-    ['Hair specialist-এর call (৩ ও ১৫ দিনে)', 'ফ্রি'],
+    ['Hair specialist-এর call (৭ ও ১৫ দিনে)', 'ফ্রি'],
     ['২৪/৭ ফোন সাপোর্ট', 'ফ্রি'],
   ];
   $check = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#15803D"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -182,7 +182,7 @@
     </header>
     <ul class="proof">
       <li><b>৪৫+</b><span>ভেষজ উপাদান</span></li>
-      <li><b>৫ মিনিট</b><span>দিনে এটুকুই লাগে</span></li>
+      <li><b>৫ মিনিট</b><span>দিনে যথেষ্ট</span></li>
       <li><b>BCSIR</b><span>ল্যাবে টেস্ট করা</span></li>
     </ul>
     <div class="sol">
@@ -211,14 +211,13 @@
       <h2>কীভাবে <span class="accent">ব্যবহার করবেন</span></h2>
     </header>
     <ol class="steps">
-      @foreach($combo as [$name, $size, $ing, $work])
+      @foreach($combo as [$name, $size, $work])
       <li>
         <span class="sn">{{ bn_digits($loop->iteration) }}</span>
         <div>
           <h3>{{ $name }} <small>{{ $size }}</small></h3>
           <p class="how">{{ $loop->first ? 'গোসলের সময় ভেজা চুলে শ্যাম্পুর মতো ১–২ মিনিট আলতো করে মাখুন, তারপর ধুয়ে ফেলুন।' : 'Cleaner-এর পর চুল শুকালে Healer লাগান।' }}</p>
           <p class="work">{{ $work }}</p>
-          <p class="ing"><b>উপাদান:</b> {{ $ing }}</p>
         </div>
       </li>
       @endforeach
@@ -285,7 +284,6 @@
   <div class="wrap">
     <header class="sh">
       <h2>কাস্টমারদের <span class="accent">পাঠানো মেসেজ</span></h2>
-      <p class="sub">ব্যক্তিগত অভিজ্ঞতা; ফলাফল ব্যক্তিভেদে ভিন্ন হতে পারে।</p>
     </header>
     <div class="hscroll" data-lb-group="reviews">
       @for($i = 1; $i <= 6; $i++)
@@ -320,8 +318,8 @@
     <ul class="trust">
       <li><span class="ti">{!! $ico('coin') !!}</span><b>ক্যাশ অন ডেলিভারি</b><span>হাতে পেয়ে, দেখে পেমেন্ট</span></li>
       <li><span class="ti">{!! $ico('leaf') !!}</span><b>প্রাকৃতিক যত্ন</b><span>৪৫টির বেশি উপাদান</span></li>
-      <li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.7 6H22l-3.5 4-3.5-4h2.6A6 6 0 1 0 12 18a6 6 0 0 0 4.2-1.7l1.4 1.4A8 8 0 1 1 12 4zm-1 4h2v4.4l3 1.8-1 1.7-4-2.4z"/></svg></span><b>মানি ব্যাক গ্যারান্টি</b><span>নিয়ম মেনে ব্যবহারের পরও পরিবর্তন না হলে</span></li>
-      <li><span class="ti">{!! $ico('phone') !!}</span><b>বিক্রির পরেও পাশে</b><span>Specialist-এর call</span></li>
+      <li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.7 6H22l-3.5 4-3.5-4h2.6A6 6 0 1 0 12 18a6 6 0 0 0 4.2-1.7l1.4 1.4A8 8 0 1 1 12 4zm-1 4h2v4.4l3 1.8-1 1.7-4-2.4z"/></svg></span><b>মানি ব্যাক গ্যারান্টি</b><span>নিয়ম মেনে ব্যবহারের পরও ফল না পেলে</span></li>
+      <li><span class="ti">{!! $ico('phone') !!}</span><b>বিক্রির পরেও পাশে</b><span>Hair Specialist-এর Call</span></li>
     </ul>
   </div>
 </section>
@@ -396,7 +394,6 @@
       @if($wa)<a class="c-wa" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener" data-clarity-event="whatsapp_click">WhatsApp</a>@endif
       @if($tel)<a class="c-call" href="tel:{{ $tel }}" data-clarity-event="call_click">কল করুন</a>@endif
     </div>
-    <p class="doc-note">মাথায় খোলা ঘা, রক্ত বা পুঁজ থাকলে আগে একজন ডাক্তার দেখিয়ে নিন। ভেষজ জিনিসেও কারও কারও অ্যালার্জি হয়, খুব জ্বালা করলে ব্যবহার বন্ধ রাখুন। ডাক্তারের দেওয়া ওষুধ চললে সেটা বন্ধ করবেন না।</p>
     <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="contact">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>

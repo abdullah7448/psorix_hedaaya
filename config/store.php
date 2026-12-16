@@ -23,7 +23,7 @@ return [
         'store.email' => '',
         'store.address' => 'Dhaka, Bangladesh',
         'store.facebook_url' => env('STORE_FACEBOOK_URL', 'https://www.facebook.com/hedaayabd/'),
-        'store.messenger_url' => env('STORE_MESSENGER_URL', 'https://m.me/hairhimayat'),
+        'store.messenger_url' => 'https://www.facebook.com/hedaayascalpcarecombo',
         'store.currency' => 'BDT',
         'store.currency_symbol' => '৳',
         'store.country_code' => 'bd', // ISO-3166 alpha-2; sent to Meta as hashed `country`
