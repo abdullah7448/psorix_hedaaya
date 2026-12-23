@@ -21,7 +21,7 @@
   $messenger = (string) setting('store.messenger_url');
   $money = fn ($n) => '৳ '.number_format((float) $n, 2);
   $logo = asset('images/hedaaya-logo.png');
-  $yt = ['lQCJ1CFmtpY', 'mPU4hhvIBnk', 'sN00O873pys', 'wdxkeq0lYmM', 'Q1_7VwlMXcQ', 'caxQchGIop4', 'DX5xse-KZA8', 'ezxMXv4qs2k'];
+  $yt = ['lQCJ1CFmtpY', 'mPU4hhvIBnk', 'sN00O873pys', 'wdxkeq0lYmM', 'YuP_fWwd500', 'caxQchGIop4', 'DX5xse-KZA8', 'ezxMXv4qs2k'];
   $symptoms = [
     ['problem1.webp', 'আঁশের মতো সাদা স্তর'],
     ['problem2.webp', 'থামতে না চাওয়া চুলকানি'],
@@ -170,7 +170,6 @@
       </article>
       @endforeach
     </div>
-    <p class="fact-note">শুধু shampoo বদলালে কাজ হয় না। নিয়ম করে প্রতিদিন যত্ন নিতে হয়।</p>
   </div>
 </section>
 
@@ -182,7 +181,7 @@
     </header>
     <ul class="proof">
       <li><b>৪৫+</b><span>ভেষজ উপাদান</span></li>
-      <li><b>৫ মিনিট</b><span>দিনে যথেষ্ট</span></li>
+      <li><b>৫ মিনিট</b><span>দিনে</span></li>
       <li><b>BCSIR</b><span>ল্যাবে টেস্ট করা</span></li>
     </ul>
     <div class="sol">
