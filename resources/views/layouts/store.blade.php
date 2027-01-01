@@ -18,7 +18,8 @@
      and store.css lists Noto Sans Bengali first, so every other letter still comes from Hind Siliguri. --}}
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&text=%E0%A7%A71&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="{{ asset('css/store.css') }}?v={{ filemtime(public_path('css/store.css')) }}">
+{{-- Inlined so the first paint does not wait for a second request. Edit public/css/store.css as usual. --}}
+<style>{!! file_get_contents(public_path('css/store.css')) !!}</style>
 <link rel="icon" href="{{ asset(ltrim((string) setting('store.logo', 'images/hedaaya-logo.png'), '/')) }}">
 </head>
 <body>

@@ -56,6 +56,30 @@
 
   /* YouTube / video player, visitor identity and behaviour tracking live in tracker.js */
 
+  /* ---------- off-screen sections are laid out only when near the screen (store.css).
+     Jumping to the form needs exact positions, so lay out everything first. ---------- */
+  function layoutAll() { document.documentElement.classList.add('all-sections'); }
+  // Fonts that arrive during the jump change the text height: aim once more when they are in.
+  function jumpTo(el) {
+    layoutAll();
+    if (!el || !document.fonts) return;
+    void document.body.offsetHeight; // starts loading the fonts of the sections just laid out
+    if (document.fonts.status !== 'loading') return;
+    var t = Date.now(), moved = false;
+    function stop() { moved = true; }
+    window.addEventListener('wheel', stop, { once: true, passive: true });
+    window.addEventListener('touchmove', stop, { once: true, passive: true });
+    document.fonts.ready.then(function () {
+      if (!moved && Date.now() - t < 3000) requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
+    });
+  }
+  function byHash(h) { return h && h.length > 1 ? document.getElementById(h.slice(1)) : null; }
+  if (location.hash) jumpTo(byHash(location.hash));
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    jumpTo((a.hasAttribute('data-goto-form') && document.getElementById('checkoutForm')) || byHash(a.getAttribute('href')));
+  }, true);
+
   /* ---------- lightbox: every page picture opens big with its caption.
      Phone: the picture fills the screen width; tap it to zoom in (scroll to look around), tap again to zoom out; pinch works too. ---------- */
   (function lightbox() {
@@ -125,6 +149,7 @@
   function whenPixelReady(cb) { pixelReady ? cb() : readyQueue.push(cb); }
   function flushReady() { if (pixelReady) return; pixelReady = true; while (readyQueue.length) readyQueue.shift()(); }
 
+  function whenUsed(cb) { window.HHT && window.HHT.whenUsed ? window.HHT.whenUsed(cb) : cb(); }
   function loadTrackers() {
     if (trackersLoaded || !consentAllowed()) return;
     trackersLoaded = true;
@@ -133,8 +158,12 @@
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
-        t.src = v; t.onload = function () { setTimeout(flushReady, 60); }; t.onerror = flushReady;
-        s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        t.onload = function () { setTimeout(flushReady, 60); }; t.onerror = flushReady;
+        // Events queue in fbq right away; the file itself loads on first use of the page (see tracker.js).
+        whenUsed(function () {
+          t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+          setTimeout(flushReady, 2500); // pixel blocked → still deliver the server copies
+        });
       }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       // Advanced matching: country, plus the visitor ID and (once known in this browser) name/phone.
       // The pixel hashes these values (SHA-256) before sending them.
@@ -142,7 +171,9 @@
       fbq.disablePushState = true; // no extra automatic PageView when the URL changes (#order)
       fbq('set', 'autoConfig', false, T.pixelId);
       fbq('init', T.pixelId, matching());
-      setTimeout(flushReady, 2500); // pixel blocked → still deliver the server copies
+      // Left before the pixel loaded: the server copies (Conversions API) still go out.
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushReady(); });
+      window.addEventListener('pagehide', flushReady);
     }
     if (T.clarityId) {
       /* Official Microsoft Clarity tag (form inputs are masked: data-clarity-mask) */

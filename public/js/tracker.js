@@ -52,6 +52,19 @@
     return c !== 'denied';
   }
 
+  /* ---------- heavy third-party scripts wait for the first touch / scroll / key, or 6 s after load,
+     so they never compete with showing the page ---------- */
+  var used = false, usedQueue = [], USE = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'focusin'];
+  function onUse() {
+    if (used) return; used = true;
+    USE.forEach(function (n) { window.removeEventListener(n, onUse, true); });
+    while (usedQueue.length) usedQueue.shift()();
+  }
+  USE.forEach(function (n) { window.addEventListener(n, onUse, { capture: true, passive: true }); });
+  function useTimer() { setTimeout(onUse, 6000); }
+  if (document.readyState === 'complete') useTimer(); else window.addEventListener('load', useTimer);
+  function whenUsed(cb) { used ? cb() : usedQueue.push(cb); }
+
   /* ---------- visitor ID: cookie (server) ⇄ localStorage, whichever survived ---------- */
   var vid = getCookie('hh_vid'), storedVid = load(VID_KEY);
   if (storedVid && UUID_RE.test(storedVid) && storedVid !== vid) {
@@ -226,7 +239,7 @@
     if (!vids.length) return;
     document.addEventListener('pointerdown', function (e) { if (e.target.closest('.yt[data-yt]')) warmYouTube(); }, { passive: true });
     function later() { (window.requestIdleCallback || function (cb) { setTimeout(cb, 1500); })(warmYouTube, { timeout: 4000 }); }
-    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    whenUsed(later);
   })();
   function startSelfHosted(box) {
     var src = box.getAttribute('data-src'), id = box.getAttribute('data-video-id') || src.split('/').pop().replace(/\.[a-z0-9]+$/i, '').slice(0, 40);
@@ -254,7 +267,7 @@
     session: function () { return sess.id; },
     returning: function () { return returning; },
     identity: function () { return identity; },
-    event: ev, flush: flush
+    event: ev, flush: flush, whenUsed: whenUsed
   };
 
   /* ---------- everything else starts once the page (and landing.js) is ready ---------- */
@@ -331,7 +344,7 @@
       marks.forEach(function (m) { if (pct >= m && !hit[m]) { hit[m] = true; ev('scroll', m, { percent: m }); } });
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    onScroll();
+    setTimeout(onScroll, 300); // after the first paint: reading the page height forces a full layout
 
     /* sections: the most visible one is "current"; time is counted while the tab is visible */
     var secs = document.querySelectorAll('[data-section]'), ratios = {}, seen = {}, times = {}, reported = {}, current = null;

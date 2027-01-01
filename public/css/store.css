@@ -77,6 +77,9 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:0}
 
 /* ── section shell + headers ───────────────────────────────── */
 .sec{padding:46px 0}
+/* Off-screen sections are skipped until the visitor gets near them (much faster first load). */
+main>.sec{content-visibility:auto;contain-intrinsic-size:auto 760px}
+.all-sections main>.sec{content-visibility:visible}
 .sec.sage{background:var(--sage)}
 .sec.mint{background:var(--mint)}
 .sec.dark{background:var(--deep);color:#fff}

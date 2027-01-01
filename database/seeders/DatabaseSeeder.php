@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
             'max_quantity' => 10,
             'main_image' => 'images/hh/combo.webp',
             'bizmation_title' => 'Scalp Care Combo -[HSCC]',
-            'meta_title' => 'Hedaaya — সোরিয়াসিস নিয়ে আর লজ্জা নয়।',
+            'meta_title' => 'Natural Scalp Care',
             'meta_description' => 'Scalp Care Combo: Infection Cleaner + Infection Healer, ৪৫টির বেশি প্রাকৃতিক উপাদান। BCSIR ল্যাবে পরীক্ষিত, BSTI অনুমোদিত। ক্যাশ অন ডেলিভারি।',
             'is_active' => true,
         ]);

@@ -20,7 +20,7 @@
   $wa = preg_replace('/\D/', '', (string) setting('store.whatsapp'));
   $messenger = (string) setting('store.messenger_url');
   $money = fn ($n) => '৳ '.number_format((float) $n, 2);
-  $logo = asset('images/hedaaya-logo.png');
+  $logo = asset('images/hedaaya-logo-nav.webp'); // small copy for the header
   $yt = ['lQCJ1CFmtpY', 'mPU4hhvIBnk', 'sN00O873pys', 'wdxkeq0lYmM', 'YuP_fWwd500', 'caxQchGIop4', 'DX5xse-KZA8', 'ezxMXv4qs2k'];
   $symptoms = [
     ['problem1.webp', 'আঁশের মতো সাদা স্তর'],
@@ -89,20 +89,20 @@
   $arrow = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>';
 @endphp
 
-@section('title', (string) ($product->meta_title ?: 'Hedaaya — সোরিয়াসিস নিয়ে আর লজ্জা নয়।'))
+@section('title', (string) ($product->meta_title ?: 'Natural Scalp Care'))
 @section('description', (string) ($product->meta_description ?: 'আপনার সমস্যায় আপনার পাশে, আপনার হারানো আত্মবিশ্বাস ফিরাতে আমরা আছি।'))
 
 @section('head')
 <link rel="canonical" href="{{ url('/') }}">
 <meta property="og:type" content="product">
-<meta property="og:title" content="{{ $product->meta_title ?: 'Hedaaya — সোরিয়াসিস নিয়ে আর লজ্জা নয়।' }}">
+<meta property="og:title" content="{{ $product->meta_title ?: 'Natural Scalp Care' }}">
 <meta property="og:image" content="{{ $img }}">
 <meta property="product:price:amount" content="{{ $price }}">
 <meta property="product:price:currency" content="{{ setting('store.currency', 'BDT') }}">
-<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="dns-prefetch" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://www.youtube.com">
-<link rel="preload" as="image" href="https://i.ytimg.com/vi/S1hsY1Xqlfk/hqdefault.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="{{ asset('images/hh/hero-S1hsY1Xqlfk.webp') }}" fetchpriority="high">
 @endsection
 
 @section('body')
@@ -124,7 +124,7 @@
     <p class="narr">আপনার সমস্যায় আপনার পাশে, আপনার হারানো আত্মবিশ্বাস ফিরাতে আমরা আছি।</p>
     <div class="video-box">
       <button type="button" class="yt" data-yt="S1hsY1Xqlfk" data-title="Hero ভিডিও" aria-label="ভিডিও চালু করুন">
-        <img src="https://i.ytimg.com/vi/S1hsY1Xqlfk/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high">
+        <img src="{{ asset('images/hh/hero-S1hsY1Xqlfk.webp') }}" alt="" width="480" height="360" fetchpriority="high">
         <span class="play" aria-hidden="true"></span>
       </button>
     </div>
@@ -143,7 +143,7 @@
       @foreach($symptoms as [$file, $label])
       <figure class="sym">
         <button type="button" class="shot" data-lb="{{ asset('images/hh/'.$file) }}" data-lb-cap="{{ $label }}" aria-label="{{ $label }} বড় করে দেখুন">
-          <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $label }}" width="300" height="300" loading="lazy" decoding="async">
+          <img src="{{ asset('images/hh/'.$file) }}" srcset="{{ asset('images/hh/'.str_replace('.webp', '-330.webp', $file)) }} 330w, {{ asset('images/hh/'.$file) }} 480w" sizes="(min-width:900px) 260px, 46vw" alt="{{ $label }}" width="300" height="300" loading="lazy" decoding="async">
         </button>
         <figcaption>{{ $label }}</figcaption>
       </figure>
@@ -234,7 +234,7 @@
       @foreach($certs as [$file, $title, $rows, $text])
       <article class="cert">
         <button type="button" class="shot" data-lb="{{ asset('images/hh/'.$file) }}" data-lb-cap="{{ $title }} · {{ $text }}" aria-label="{{ $title }} বড় করে দেখুন">
-          <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $title }}" loading="lazy" decoding="async" width="400" height="560">
+          <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $title }}" loading="lazy" decoding="async" width="237" height="300">
         </button>
         <h3>{{ $title }}</h3>
         <dl>@foreach($rows as [$k, $v])<dt>{{ $k }}:</dt><dd>{{ $v }}</dd>@endforeach</dl>
@@ -287,7 +287,7 @@
     <div class="hscroll" data-lb-group="reviews">
       @for($i = 1; $i <= 6; $i++)
       <button type="button" class="shot" data-lb="{{ asset('images/hh/review'.$i.'.webp') }}" data-lb-cap="গ্রাহকের পাঠানো রিভিউ" aria-label="রিভিউ {{ $i }} বড় করে দেখুন">
-        <img src="{{ asset('images/hh/review'.$i.'.webp') }}" alt="গ্রাহকের রিভিউ {{ $i }}" loading="lazy" decoding="async" width="320" height="560">
+        <img src="{{ asset('images/hh/review'.$i.'.webp') }}" alt="গ্রাহকের রিভিউ {{ $i }}" loading="lazy" decoding="async" width="560" height="700">
       </button>
       @endfor
     </div>
