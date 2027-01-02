@@ -21,6 +21,14 @@ class TrustedProxyTest extends TestCase
         $this->assertSame('103.10.20.30', $this->ipSeen());
     }
 
+    public function test_cloudflare_is_trusted_by_default_but_other_senders_are_not(): void
+    {
+        $this->assertSame('103.10.20.30', $this->ipSeen());
+
+        $seen = $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8', 'HTTP_X_FORWARDED_FOR' => '103.10.20.30'])->get('/_ip')->getContent();
+        $this->assertSame('8.8.8.8', $seen);
+    }
+
     public function test_forwarded_header_is_ignored_without_trusted_proxies(): void
     {
         config(['trustedproxy.proxies' => null]);

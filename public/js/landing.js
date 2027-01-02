@@ -149,6 +149,12 @@
   function whenPixelReady(cb) { pixelReady ? cb() : readyQueue.push(cb); }
   function flushReady() { if (pixelReady) return; pixelReady = true; while (readyQueue.length) readyQueue.shift()(); }
 
+  // The pixel writes _fbp shortly after its file has loaded: wait for it, so the server copies carry the same browser ID.
+  function waitForFbp() {
+    if (pixelReady) return;
+    if (getCookie('_fbp')) flushReady(); else setTimeout(waitForFbp, 50); // at most 2.5 s, see loadTrackers
+  }
+
   function whenUsed(cb) { window.HHT && window.HHT.whenUsed ? window.HHT.whenUsed(cb) : cb(); }
   function loadTrackers() {
     if (trackersLoaded || !consentAllowed()) return;
@@ -158,7 +164,7 @@
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
-        t.onload = function () { setTimeout(flushReady, 60); }; t.onerror = flushReady;
+        t.onload = waitForFbp; t.onerror = flushReady;
         // Events queue in fbq right away; the file itself loads on first use of the page (see tracker.js).
         whenUsed(function () {
           t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
@@ -187,6 +193,7 @@
     track('PageView');
   }
 
+  var NAME_PREFIXES = ['md', 'mohammad', 'mohammed', 'muhammad', 'mst', 'mrs', 'mr', 'ms', 'dr', 'মোঃ', 'মো', 'মোছাঃ', 'মোসাঃ', 'মিসেস', 'ডাঃ'];
   function matching() {
     var am = {}, k, base = T.advancedMatching || {};
     for (k in base) am[k] = base[k];
@@ -196,8 +203,11 @@
       var id = H.identity(), ph = id && normPhone(id.phone);
       if (ph) am.ph = '88' + ph;
       if (id && id.name) {
-        var parts = id.name.trim().toLowerCase().split(/\s+/);
-        am.fn = parts[0]; if (parts.length > 1) am.ln = parts[parts.length - 1];
+        // Same rules as UserData::splitName(), so browser and server report the same person.
+        var parts = id.name.toLowerCase().replace(/[^\p{L}\p{M}\s]/gu, '').trim().split(/\s+/)
+          .filter(function (p) { return p && NAME_PREFIXES.indexOf(p) < 0; });
+        if (parts.length) am.fn = parts[0];
+        if (parts.length > 1) am.ln = parts[parts.length - 1];
       }
     }
     return am;
@@ -212,6 +222,12 @@
     if (T.metaName) cd.content_name = T.metaName;
     if (T.metaCategory) cd.content_category = T.metaCategory;
     return cd;
+  }
+
+  // A copy that did not get through is sent again with the same event_id (the server stores each ID once).
+  function sendCopy(body, tries) {
+    function again() { if (tries < 3) setTimeout(function () { sendCopy(body, tries + 1); }, [2000, 10000, 30000][tries]); }
+    post(T.endpoint, body, true).then(function (r) { if (r.status === 429 || r.status >= 500) again(); }, again);
   }
 
   var CUSTOM = { ReturningVisitor: 1, SectionView: 1, VideoProgress: 1, CTAClick: 1 };
@@ -237,7 +253,7 @@
         try {
           var body = { event_name: name, event_id: eventId, source_url: location.href, product_id: P.id, package_id: P.packageId, quantity: 1 };
           if (params) body.params = params;
-          post(T.endpoint, body, true).catch(function () {});
+          sendCopy(body, 0);
         } catch (e) {}
       });
     }

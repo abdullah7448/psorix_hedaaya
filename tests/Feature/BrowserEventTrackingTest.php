@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Product;
 use App\Models\TrackingEvent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BrowserEventTrackingTest extends TestCase
@@ -19,7 +21,7 @@ class BrowserEventTrackingTest extends TestCase
 
     private function event(array $over = []): array
     {
-        $p = \App\Models\Product::firstOrFail();
+        $p = Product::firstOrFail();
 
         return $over + [
             'event_name' => 'ViewContent',
@@ -61,6 +63,19 @@ class BrowserEventTrackingTest extends TestCase
         $this->postJson('/t/event', $this->event())->assertJson(['queued' => false]);
         $this->assertSame(1, TrackingEvent::count());
         Http::assertSentCount(1);
+    }
+
+    public function test_visitors_behind_one_ip_do_not_block_each_other(): void
+    {
+        $this->seedStore();
+        $this->enableMeta();
+        $a = (string) Str::uuid();
+        for ($i = 0; $i < 90; $i++) { // empty bodies: refused by validation, but counted
+            $this->withUnencryptedCookie('hh_vid', $a)->postJson('/t/event', [])->assertStatus(422);
+        }
+        $this->withUnencryptedCookie('hh_vid', $a)->postJson('/t/event', $this->event())->assertStatus(429);
+        $this->withUnencryptedCookie('hh_vid', (string) Str::uuid())
+            ->postJson('/t/event', $this->event())->assertJson(['queued' => true]);
     }
 
     public function test_purchase_cannot_be_created_from_the_browser(): void
